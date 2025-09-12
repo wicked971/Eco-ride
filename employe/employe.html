@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Employé - Eco Ride</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+  <div class="container-fluid">
+    <div class="row">
+      <!-- Sidebar -->
+      <nav class="col-md-2 d-none d-md-block bg-light sidebar">
+        <div class="position-sticky p-3">
+          <h4>Employé</h4>
+          <ul class="nav flex-column">
+            <li class="nav-item">
+              <a class="nav-link active" href="#avis">Avis en attente</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#covoiturages">Covoiturages</a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <!-- Contenu principal -->
+      <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+        <h1 class="mt-4">Dashboard Employé</h1>
+
+        <!-- Zone alertes -->
+        <div id="alertZone"></div>
+
+        <!-- Section Avis -->
+        <section id="avis" class="mt-4">
+          <h2>Avis en attente</h2>
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Utilisateur</th>
+                <th>Avis</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="avisTable">
+              <!-- JS remplit ici -->
+            </tbody>
+          </table>
+        </section>
+
+        <!-- Section Covoiturages -->
+        <section id="covoiturages" class="mt-5">
+          <h2>Liste des covoiturages proposés</h2>
+          <table class="table table-bordered">
+            <thead>
+              <tr>
+                <th>Départ</th>
+                <th>Arrivée</th>
+                <th>Date</th>
+                <th>Heure</th>
+                <th>Chauffeur</th>
+              </tr>
+            </thead>
+            <tbody id="trajetsTable">
+              <!-- JS remplit ici -->
+            </tbody>
+          </table>
+        </section>
+      </main>
+    </div>
+  </div>
+   
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">Eco ride</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="utilisateur/dashboard.html">Espace Utilisateur</a></li>
+          <li class="nav-item"><a class="nav-link" href="employe/dashboard.html">Espace Employé</a></li>
+          <li class="nav-item">
+            <a class="btn btn-outline-light ms-3" href="#">Connexion</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+   <!-- Footer -->
+  <footer class="bg-dark text-white pt-4">
+  <div class="container">
+    <div class="row">
+      
+      <!-- Colonne 1 : Infos -->
+      <div class="col-md-4 mb-3">
+        <h5>Qui sommes nous</h5>
+        <p>Eco ride est une plateforme de mise en relation pour partager vos trajets en toute sécurité.</p>
+      </div>
+
+      <!-- Colonne 2 : Liens rapides -->
+      <div class="col-md-4 mb-3">
+        <h5>Liens rapides</h5>
+        <ul class="list-unstyled">
+          <li><a href="index.html" class="text-white text-decoration-none">Accueil</a></li>
+          <li><a href="trajets.html" class="text-white text-decoration-none">Trajets</a></li>
+          <li><a href="inscription.html" class="text-white text-decoration-none">Inscription</a></li>
+          <li><a href="connexion.html" class="text-white text-decoration-none">Connexion</a></li>
+        </ul>
+      </div>
+
+      <!-- Colonne 3 : Contact -->
+      <div class="col-md-4 mb-3">
+        <h5>Contact</h5>
+        <p>Email : support@ecoride.com</p>
+        <p>Tél : +33 1 23 00 00 00</p>
+        <div>
+          <a href="#" class="text-white me-2"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="text-white me-2"><i class="bi bi-twitter"></i></a>
+          <a href="#" class="text-white"><i class="bi bi-instagram"></i></a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bas du footer -->
+    <div class="text-center py-3 border-top mt-3">
+      <p class="mb-0">&copy; 2025 Eco ride. Tous droits réservés.</p>
+    </div>
+  </div>
+</footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // ======== Avis simulés ========
+    let avis = [
+      { user: "Alice", text: "Très bon trajet !", status: "En attente" },
+      { user: "Bob", text: "Conducteur en retard...", status: "En attente" }
+    ];
+
+    function afficherAvis() {
+      const avisTable = document.getElementById("avisTable");
+      avisTable.innerHTML = "";
+      avis.forEach((a, index) => {
+        avisTable.innerHTML += `
+          <tr>
+            <td>${a.user}</td>
+            <td>${a.text}</td>
+            <td>${a.status}</td>
+            <td>
+              <button class="btn btn-success btn-sm" onclick="validerAvis(${index})">Valider</button>
+              <button class="btn btn-danger btn-sm" onclick="refuserAvis(${index})">Refuser</button>
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    function validerAvis(index) {
+      avis[index].status = "Validé ✅";
+      afficherAvis();
+      showAlert("Avis validé avec succès ✅", "success");
+    }
+
+    function refuserAvis(index) {
+      avis[index].status = "Refusé ❌";
+      afficherAvis();
+      showAlert("Avis refusé ❌", "danger");
+    }
+
+    // ======== Affichage des covoiturages ========
+    function afficherCovoiturages() {
+      const trajets = JSON.parse(localStorage.getItem("trajets")) || [];
+      const trajetsTable = document.getElementById("trajetsTable");
+      trajetsTable.innerHTML = "";
+      trajets.forEach(trajet => {
+        trajetsTable.innerHTML += `
+          <tr>
+            <td>${trajet.depart}</td>
+            <td>${trajet.arrivee}</td>
+            <td>${trajet.date}</td>
+            <td>${trajet.heure}</td>
+            <td>${trajet.chauffeur || "Non défini"}</td>
+          </tr>
+        `;
+      });
+    }
+
+    // ======== Alertes Bootstrap ========
+    function showAlert(message, type="success") {
+      const alertZone = document.getElementById("alertZone");
+      alertZone.innerHTML = `
+        <div class="alert alert-${type} alert-dismissible fade show mt-3" role="alert">
+          ${message}
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+      `;
+    }
+
+    // Initialisation
+    afficherAvis();
+    afficherCovoiturages();
+  </script>
+</body>
+</html>

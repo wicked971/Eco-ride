@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Covoiturage - Accueil</title>
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- CSS perso -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">Eco ride</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+  </nav>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espace Administrateur - Eco Ride</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container-fluid">
+    <div class="row">
+      <!-- Sidebar -->
+      <nav class="col-md-2 d-none d-md-block bg-light sidebar">
+        <div class="position-sticky p-3">
+          <h4>Admin</h4>
+          <ul class="nav flex-column">
+            <li class="nav-item">
+              <a class="nav-link active" href="#employes">Gestion Employés</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#covoiturages">Covoiturages</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#credits">Crédits</a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <!-- Contenu principal -->
+      <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+        <h1 class="mt-4">Dashboard Administrateur</h1>
+
+        <!-- Section Employés -->
+        <section id="employes" class="mt-4">
+          <h2>Gestion des employés</h2>
+          <form id="employeForm" class="row g-3 mb-3">
+            <div class="col-md-4">
+              <input type="text" id="nomEmploye" class="form-control" placeholder="Nom" required>
+            </div>
+            <div class="col-md-4">
+              <input type="email" id="emailEmploye" class="form-control" placeholder="Email" required>
+            </div>
+            <div class="col-md-3">
+              <input type="password" id="mdpEmploye" class="form-control" placeholder="Mot de passe" required>
+            </div>
+            <div class="col-md-1">
+              <button type="submit" class="btn btn-primary">Ajouter</button>
+            </div>
+          </form>
+
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Nom</th>
+                <th>Email</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="employesTable">
+              <!-- Rempli par JS -->
+            </tbody>
+          </table>
+        </section>
+
+        <!-- Section Covoiturages -->
+        <section id="covoiturages" class="mt-5">
+          <h2>Vue des covoiturages par jour</h2>
+          <table class="table table-bordered">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Nombre de covoiturages</th>
+              </tr>
+            </thead>
+            <tbody id="covoituragesTable">
+              <!-- Rempli par JS -->
+            </tbody>
+          </table>
+        </section>
+
+        <!-- Section Crédits -->
+        <section id="credits" class="mt-5">
+          <h2>Gains de crédits par jour</h2>
+          <canvas id="creditsChart" width="400" height="200"></canvas>
+        </section>
+      </main>
+    </div>
+  </div>
+</footer>
+
+ <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // ===== Gestion des employés =====
+    let employes = JSON.parse(localStorage.getItem("employes")) || [];
+
+    function afficherEmployes() {
+      const table = document.getElementById("employesTable");
+      table.innerHTML = "";
+      employes.forEach((emp, index) => {
+        table.innerHTML += `
+          <tr>
+            <td>${emp.nom}</td>
+            <td>${emp.email}</td>
+            <td><button class="btn btn-danger btn-sm" onclick="supprimerEmploye(${index})">Supprimer</button></td>
+          </tr>
+        `;
+      });
+    }
+
+    function ajouterEmploye(event) {
+      event.preventDefault();
+      const nom = document.getElementById("nomEmploye").value;
+      const email = document.getElementById("emailEmploye").value;
+      const mdp = document.getElementById("mdpEmploye").value;
+      employes.push({ nom, email, mdp });
+      localStorage.setItem("employes", JSON.stringify(employes));
+      afficherEmployes();
+      document.getElementById("employeForm").reset();
+    }
+
+    function supprimerEmploye(index) {
+      employes.splice(index, 1);
+      localStorage.setItem("employes", JSON.stringify(employes));
+      afficherEmployes();
+    }
+
+    document.getElementById("employeForm").addEventListener("submit", ajouterEmploye);
+
+    // ===== Vue des covoiturages par jour =====
+    function afficherCovoiturages() {
+      const trajets = JSON.parse(localStorage.getItem("trajets")) || [];
+      const grouped = {};
+      trajets.forEach(t => {
+        if (!grouped[t.date]) grouped[t.date] = 0;
+        grouped[t.date]++;
+      });
+
+      const table = document.getElementById("covoituragesTable");
+      table.innerHTML = "";
+      for (const date in grouped) {
+        table.innerHTML += `
+          <tr>
+            <td>${date}</td>
+            <td>${grouped[date]}</td>
+          </tr>
+        `;
+      }
+    }
+
+    // ===== Graphique des crédits =====
+    function afficherCredits() {
+      const trajets = JSON.parse(localStorage.getItem("trajets")) || [];
+      const credits = {};
+      trajets.forEach(t => {
+        if (!credits[t.date]) credits[t.date] = 0;
+        credits[t.date] += 5; // Exemple : chaque covoiturage rapporte 5 crédits
+      });
+
+      const ctx = document.getElementById("creditsChart").getContext("2d");
+      new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: Object.keys(credits),
+          datasets: [{
+            label: "Crédits gagnés",
+            data: Object.values(credits),
+            backgroundColor: "rgba(54, 162, 235, 0.6)"
+          }]
+        },
+        options: {
+          responsive: true,
+          scales: {
+            y: { beginAtZero: true }
+          }
+        }
+      });
+    }
+
+    // Initialisation
+    afficherEmployes();
+    afficherCovoiturages();
+    afficherCredits();
+  </script>
+</body>
+</html>
